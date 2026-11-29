@@ -1,0 +1,13 @@
+name: Infrastructure recovery
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet
+      - run: bash scripts/recovery.sh
+      - if: always()
+        run: docker compose logs && docker compose down -v
